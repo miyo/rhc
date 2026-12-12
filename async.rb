@@ -28,7 +28,11 @@ module AsyncRuntime
   end
 end
 
-def async(name)
+def async(name = nil, &block)
+  if block
+    return AsyncFuture.new(Ractor.new(&block))
+  end
+
   owner = is_a?(Module) ? self : Object
 
   unless name.is_a?(Symbol) &&
