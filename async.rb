@@ -72,3 +72,7 @@ end
 def await(future)
   future.value
 end
+
+def __rhc_parallel_join(*futures)
+  futures.map { |future| await(future) }
+end
