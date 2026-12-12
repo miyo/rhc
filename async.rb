@@ -28,10 +28,13 @@ module AsyncRuntime
   end
 end
 
-def async(name = nil, &block)
+def async(*args, &block)
   if block
-    return AsyncFuture.new(Ractor.new(&block))
+    return AsyncFuture.new(Ractor.new(*args, &block))
   end
+
+  raise ArgumentError unless args.size == 1
+  name = args.first
 
   owner = is_a?(Module) ? self : Object
 
